@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="description" content="Make an eight-page mini zine from one A4 or US Letter sheet. Edit pages in reading order, check the folds, then export SVG or print to PDF. Offline."><title>Foldcue · One-sheet mini-zine maker</title><style>:root{color-scheme:light;--ink:#232e26;--muted:#57645a;--paper:#f6f5ed;--card:#fcfbf7;--line:#d8dbce;--green:#263b2d;--dark:#26362d;--acid:#e4edb4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font:16px/1.5 system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink)}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,.file-button{border:1px solid var(--line);background:#fffefa;border-radius:7px;padding:.46rem .72rem;font-weight:650;font-size:.83rem;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}button:hover:not(:disabled),.file-button:hover{background:#edefdf;border-color:#afb9a8}button:disabled{opacity:.46;cursor:not-allowed}a{color:inherit}input:not([type=checkbox]),textarea,select{min-width:0;border:1px solid #cbd1c4;border-radius:6px;background:#fffefa;padding:.44rem .57rem;color:#202d23}textarea{resize:vertical}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.file-button:focus-within{outline:3px solid #528157;outline-offset:3px}.file-button{position:relative}.file-button input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0}.skip{position:fixed;z-index:10;top:10px;left:10px;transform:translateY(-150%);background:#fff;padding:8px}.skip:focus{transform:none}[hidden]{display:none!important}
+.shell{max-width:1360px;padding-inline:clamp(14px,4.7vw,64px);margin:auto}.top{border-bottom:1px solid var(--line);background:#f5f5eb}.top-inner{min-height:68px;display:flex;gap:22px;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:825;font-size:1.46rem;letter-spacing:-.073em}.word-dot{color:#5e774d}.edition{font:600 .70rem var(--mono);letter-spacing:.08em;color:var(--muted);margin-right:auto}.file-actions{display:flex;gap:6px;flex-wrap:wrap}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:34px 0 28px}.eyebrow{font:700 .73rem var(--mono);letter-spacing:.135em;margin:0 0 11px;color:#475a49}.eyebrow>span,.privacy b{display:inline-block;width:8px;height:8px;border-radius:50%;background:#627950;margin-right:5px}.hero h1{margin:0;font:normal clamp(2.6rem,6.1vw,5.8rem)/.92 Georgia,serif;letter-spacing:-.078em}.hero h1 br{display:none}.hero h1 em{color:#5a694d;font-weight:normal}.subtitle{color:var(--muted);margin:15px 0 0;font-size:1rem;max-width:630px}.hero-aside{flex:0 0 110px;padding:0 0 2px 16px;border-left:1px solid #c5cbb9;color:#435244}.hero-aside span{font:700 .72rem var(--mono);display:flex;align-items:center;gap:6px}.hero-aside i{flex:1;height:1px;background:#a1a98e}.hero-aside p{font:700 .72rem/1.5 var(--mono);letter-spacing:.06em;margin:10px 0 0}
+.work{background:var(--card);border:1px solid #cfd5c7;border-radius:13px;box-shadow:0 13px 37px #2735270c;overflow:hidden}.workbar,.settings{padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}.workbar{border-bottom:1px solid var(--line)}.project-name,.workbar-right{display:flex;align-items:center;gap:10px;min-width:0}.project-name label{font:700 .66rem var(--mono);color:#556257;text-transform:uppercase;white-space:nowrap}.project-name input#name{background:transparent;border-color:transparent;font-weight:720;text-overflow:ellipsis;width:min(240px,32vw)}.project-name input#name:hover,.project-name input#name:focus{border-color:#cbd1c4;background:#fffefa}.privacy{white-space:nowrap;color:#445746;font-size:.78rem}.privacy b{width:6px;height:6px}.print{background:var(--green);border-color:var(--green);color:white;white-space:nowrap}.print:hover:not(:disabled){background:#374d3d;border-color:#374d3d}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,310px);min-width:0}.studio{background:var(--dark);color:#edf1de;min-width:0;display:flex;flex-direction:column;border-right:1px solid #34483a}.stage-top,.stage-bottom{display:flex;justify-content:space-between;align-items:center;min-height:59px;gap:8px;padding:9px 16px}.stage-top{border-bottom:1px solid #536255}.stage-bottom{border-top:1px solid #536255;min-height:54px}.stage-bottom p{font:500 .72rem/1.4 var(--mono);margin:0;color:#d6dfce}.segments{display:flex;border:1px solid #647364;border-radius:7px;padding:2px}.studio button{border-color:#687668;color:#edf1de;background:transparent}.segments button{min-height:32px;border:0;padding:.37rem .66rem;white-space:nowrap}.studio button:hover:not(:disabled){background:#425347;border-color:#7d8a7d}.studio button[aria-pressed=true]{background:var(--acid);color:#203224}.studio button:focus-visible{outline-color:#d9e8a8}.studio .stage-link{border-color:transparent;white-space:nowrap;font-size:.78rem}.stage{flex:1;display:grid;align-content:center;min-height:320px;padding:clamp(12px,2.9vw,38px);background-color:#26362d;background-image:radial-gradient(#677664 1px,transparent 1px);background-size:17px 17px}.stage-inner{width:100%;max-width:785px;justify-self:center}.stage-inner svg{display:block;width:100%;height:auto;box-shadow:0 9px 30px #111913aa;overflow:hidden;background:#fff}.stage-inner.read{width:min(230px,73%);max-width:none}.reader-controls{display:flex;align-items:center;gap:7px;white-space:nowrap;font:600 .75rem var(--mono)}.reader-controls button{min-height:28px;padding:0 8px}
+.editor{padding:15px;min-width:0;background:#fbfbf6}.editor h2{font:normal 1.4rem/1.2 Georgia,serif;margin:0}.help{font-size:.78rem;color:var(--muted);margin:4px 0 9px}.pages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.pages button{padding:0;border-radius:4px;min-height:33px;font:700 .83rem var(--mono);border-top:3px solid var(--mark,#d2d8c8)}.pages button[aria-current=true]{background:#e1eac0;border-color:#91a46b;color:#283e26}.current{margin:11px 0 2px;padding-top:9px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:5px}.current span{font:700 .71rem var(--mono);text-transform:uppercase;color:#495b4b;letter-spacing:.05em}.reorder{display:flex;gap:3px}.reorder button{min-height:29px;padding:0 8px}.editor label:not(.file-button),.settings label:not(.check){font-size:.76rem;font-weight:700;display:block;margin:8px 0 3px}.editor label span{font-weight:450;color:var(--muted)}.editor input:not([type=file]),.editor textarea,.editor select{width:100%;font-size:.88rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pair div{min-width:0}.fit{font-size:.76rem;font-weight:650;margin:7px 0 0;color:#405c41;min-height:1.3em}.fit.bad,.warning{color:#8a321e}.fit .attention{font-weight:700}.settings{border-top:1px solid var(--line);flex-wrap:wrap;justify-content:flex-start;gap:9px 17px;background:#f7f8f0}.settings label:not(.check){margin:0 0 2px}.settings select{font-size:.82rem}.check{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:625}.check input{width:17px;height:17px;accent-color:var(--green)}.settings #svg{margin-left:auto}.unit{font:600 .71rem var(--mono);margin-left:3px}.warning,.notice{margin:0;padding:9px 15px;border-top:1px solid var(--line);font-size:.83rem;background:#f6eee0}.notice{background:#edf3df}.notice.error{color:#8a321e;background:#f8ece4}
+.assembly{margin:37px 0 31px;border-top:1px solid var(--line);padding-top:25px}.assembly-heading h2{font:normal clamp(1.9rem,4vw,3rem)/1 Georgia,serif;letter-spacing:-.05em;margin:0}.assembly-heading>p:last-child{font-size:.83rem;color:var(--muted);margin:.55rem 0}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;padding:0;margin:16px 0 0;list-style:none}.steps li{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:11px;font-size:.79rem;color:var(--muted)}.steps svg{display:block;width:100%;height:49px;margin:0 auto 5px}.steps strong{display:block;color:var(--ink);margin-bottom:3px}.steps small{font:700 .71rem var(--mono);padding-right:4px;color:#51644d}footer{padding:11px 0 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:11px;color:var(--muted);font-size:.76rem}
+dialog{max-width:min(450px,calc(100vw - 30px));border:1px solid var(--line);border-radius:11px;background:var(--card);padding:20px;color:var(--ink);box-shadow:0 8px 40px #16231750}dialog::backdrop{background:#25352a8c}dialog h2{font:normal 1.6rem Georgia,serif;margin:0}dialog p{font-size:.91rem;color:var(--muted)}.dialog-actions{display:flex;justify-content:flex-end;gap:6px}#print-sheet{display:none}
+@media(max-width:1040px){.hero h1 br{display:initial}.hero h1{font-size:clamp(2.65rem,7vw,4.65rem)}.stage{min-height:260px}}
+@media(max-width:720px){.edition,.hero-aside{display:none}.top-inner{padding-block:9px;gap:9px;align-items:flex-start;flex-direction:column}.file-actions{width:100%;gap:5px}.file-actions button,.file-actions .file-button{flex:1;padding-inline:.33rem}.hero{padding-top:23px;padding-bottom:17px}.subtitle{margin-top:11px}.grid{grid-template-columns:1fr}.studio{border-right:0}.stage{min-height:160px;padding:13px}.stage-inner.read{width:min(175px,65%)}.stage-top,.stage-bottom{padding-inline:10px}.studio button{font-size:.76rem}.studio .stage-link{font-size:.70rem;padding-inline:.2rem}.workbar{padding:8px;gap:5px}.project-name{gap:2px;flex-direction:column;align-items:flex-start}.project-name input#name{width:min(41vw,220px);font-size:.83rem;padding:4px}.project-name label{padding-left:4px;font-size:.59rem}.workbar-right{gap:4px}.privacy{display:none}.workbar .print{font-size:.76rem}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.settings{gap:9px}.settings #svg{margin-left:0}.editor{padding:13px}.pages button{min-height:42px}footer{flex-direction:column}.stage-bottom p{font-size:.66rem}}
+@media(max-width:340px){.file-actions button,.file-actions .file-button{font-size:.72rem}.stage-top .segments button{padding-inline:.33rem}.stage-top,.stage-bottom{padding-inline:6px}.studio .stage-link{white-space:normal}.hero h1{font-size:2.6rem}}
+@media print{html,body{margin:0!important;padding:0!important;background:white!important}body>*:not(#print-sheet){display:none!important}#print-sheet{display:block;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}#print-sheet svg{display:block;width:100%;height:100%}}
+/* A selected preview tab keeps its text contrast when hovered or pressed. */
+.studio .segments button[aria-pressed=true]:hover:not(:disabled){background:#edf4c8;color:#203224}
+.stage-inner.read{width:min(315px,90%)}
+@media(max-width:720px){.stage-inner.read{width:min(295px,100%)}}
+</style><style id="paper-css"></style></head>
+<body>
+<a class="skip" href="#work">Skip to workspace</a>
+<header class="top"><div class="shell top-inner"><a class="brand" href="#work" aria-label="Foldcue workspace"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e5efb6"/><path d="M7 8h18v11l-6 5H7zM19 24v-5h6M7 15h18M13 8v16" fill="none" stroke="#263a2c" stroke-width="1.3" stroke-linejoin="round"/></svg><span>foldcue<span class="word-dot">.</span></span></a><span class="edition">THE ONE-SHEET PRESS&nbsp; / &nbsp;01</span><div class="file-actions"><button id="demo" title="Restore the illustrated sample">Load demo</button><button id="new">New zine</button><label class="file-button">Open project<input id="open" type="file" accept=".json,.foldcue,application/json"></label><button id="save">Save project</button></div></div></header>
+<main id="work" class="shell"><section class="hero"><div><p class="eyebrow"><span></span> SMALL PRESS TOOL NO. 01</p><h1>One sheet.<br> <em>Eight little pages.</em></h1><p class="subtitle">Make a pocket zine in reading order. Foldcue turns it into a single sheet with the right pages upside down.</p></div><aside class="hero-aside"><span>01 <i></i> 08</span><p>ONE SIDE.<br>ONE CUT.<br>NO STAPLES.</p></aside></section>
+<section class="work" aria-label="Zine workspace">
+<div class="workbar"><div class="project-name"><label for="name">Project name</label><input maxlength="64" id="name" autocomplete="off"></div><div class="workbar-right"><span class="privacy"><b></b> Offline · not uploaded</span><button class="print" id="print">Print / Save PDF</button></div></div>
+<div class="grid">
+<section class="studio" aria-label="Preview">
+<div class="stage-top"><div class="segments" role="group" aria-label="Preview mode"><button id="sheet-mode" aria-pressed="true">Print sheet</button><button id="read-mode" aria-pressed="false">Read zine</button></div><button class="stage-link" id="proof" aria-controls="stage">Show fold proof</button></div>
+<div class="stage" id="stage"><div class="stage-inner" id="preview"></div></div>
+<div class="stage-bottom"><p id="paper-caption"></p><div class="reader-controls" id="reader-controls" hidden><button id="prev" aria-label="Previous page">←</button><span id="reading-page"></span><button id="next" aria-label="Next page">→</button></div></div>
+</section>
+<aside class="editor" aria-label="Page editor">
+<h2>Edit a page</h2><p class="help">Choose a page in reading order.</p>
+<div id="pages" class="pages" role="group" aria-label="Choose page"></div>
+<div class="current"><span id="page-label"></span><div class="reorder" role="group" aria-label="Move page content"><button id="earlier" aria-label="Move page content earlier" title="Swap with previous page">←</button><button id="later" aria-label="Move page content later" title="Swap with next page">→</button></div></div>
+<label for="title">Title <span>optional</span></label><input id="title" maxlength="100">
+<label for="body">Page text</label><textarea id="body" maxlength="1200" rows="4"></textarea>
+<div class="pair"><div><label for="theme">Ink &amp; paper</label><select id="theme"></select></div><div><label for="art">Artwork</label><select id="art"></select></div></div>
+<div hidden id="image-controls"><label class="file-button">Choose PNG, JPEG or WebP<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label><label for="image-fit">Image fit</label><select id="image-fit"><option value="contain">Show whole image</option><option value="cover">Fill artwork frame</option></select></div>
+<p id="fit" class="fit" role="status"></p>
+</aside>
+</div>
+<div class="settings"><div><label for="paper">Sheet</label><select id="paper"><option value="a4">A4 landscape</option><option value="letter">US Letter landscape</option></select></div><div><label for="inset">Safe inset</label><select id="inset"><option>5</option><option>7</option><option>9</option><option>11</option></select><span class="unit">mm</span></div><div><label for="type">Body text size</label><select id="type"><option value="small">Small</option><option value="standard">Standard</option><option value="large">Large</option></select></div><label class="check"><input type="checkbox" id="guides"> Print fold/cut guides</label><button id="svg">Download SVG</button></div>
+<p id="warning" class="warning" role="status" hidden></p><p id="notice" class="notice" role="status" hidden></p>
+</section>
+<section class="assembly" aria-labelledby="fold-title"><div class="assembly-heading"><p class="eyebrow">FROM SHEET TO BOOK</p><h2 id="fold-title">The fold sequence</h2><p>Print one-sided at 100% (Actual size). Match the paper size above, turn off headers and footers, and test on scrap paper first.</p></div><ol id="steps" class="steps"></ol></section>
+<footer><span>Foldcue · local-first tools for tiny publications.</span><span>No account · No trackers · Save your project before leaving</span></footer>
+</main>
+<div id="print-sheet" aria-hidden="true"></div>
+<dialog id="confirm" aria-labelledby="confirm-title"><form method="dialog"><h2 id="confirm-title"></h2><p>This replaces the project currently on the workbench. Save it first if you want to keep your changes.</p><div class="dialog-actions"><button value="cancel" autofocus>Keep working</button><button class="print" value="replace">Replace project</button></div></form></dialog>
+<script>/* Foldcue: shared geometry, project schema and measured text layout. */
+const PAPER = Object.freeze({a4:{w:297,h:210,label:'A4'},letter:{w:279.4,h:215.9,label:'US Letter'}});
+const ROWS = [[5,4,3,2],[6,7,8,1]];
+const PALETTE = Object.freeze({
+  dusk:{label:'Dusk',bg:'#1c2c29',fg:'#f2efd7',accent:'#f3d474'},
+  moss:{label:'Moss',bg:'#d4dcc0',fg:'#1d3328',accent:'#765229'},
+  sand:{label:'Sand',bg:'#f2e8d0',fg:'#352e26',accent:'#8a462b'},
+  lilac:{label:'Lilac',bg:'#ded8eb',fg:'#2c273b',accent:'#65497c'},
+  white:{label:'Paper',bg:'#ffffff',fg:'#282828',accent:'#3d574a'}
+});
+const ART = ['none','moon','steps','moth','leaf','window','map','star','bird','image'];
+const TYPE = {small:2.7,standard:3.1,large:3.6};
+const ROLE = i=>i===0?'Front cover':i===7?'Back cover':'Inside page';
+const LIMIT = 24000000;
+const n = x=>+x.toFixed(4);
+const has = (map,k)=>Object.hasOwn(map,k);
+const escape = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function geometry(key='a4', inset=7){
+  const {w,h,label}=PAPER[key]??PAPER.a4, pw=w/4, ph=h/2;
+  return {w,h,label,pw,ph,inset,slit:{x1:pw,y:h/2,x2:pw*3},panels:ROWS.flatMap((row,r)=>row.map((page,c)=>({page,x:c*pw,y:r*ph,w:pw,h:ph,turn:r===0?180:0})))};
+}
+function pageSeed(i){return {title:'',body:'',theme:i===0?'dusk':'white',art:'none',image:'',imageFit:'contain'};}
+const SAMPLE = [
+  ['Night Walk','A pocket field guide to the neighborhood after dusk.','dusk','moon'],
+  ['Start slow','Pick a familiar block. Walk for a minute without headphones. Let your eyes settle before you decide what is worth looking at.','sand','steps'],
+  ['Look for wings','Watch an outdoor light from a little distance. A moth will often circle once, then disappear into the dark.','lilac','moth'],
+  ['Look down','A familiar leaf changes shape when its shadow gets longer. Sketch its outline without naming the tree.','moss','leaf'],
+  ['Notice the lights','Look for reflections on ordinary surfaces: a puddle, a railing, the glass of a bus shelter. Find one color the sky no longer has.','sand','window'],
+  ['Draw from memory','Without checking a map, draw the turn you almost missed. Put a star where you heard the most interesting sound.','moss','map'],
+  ['Take one thing','Choose one detail to describe to someone tomorrow. Not the whole walk. Just the thing you would have passed in daylight.','lilac','star'],
+  ['Home again','A small edition for a slow walk.\n\nNotice something twice.','dusk','bird']
+];
+function fresh(sample=true){
+  return {format:'foldcue',version:1,name:sample?'Night Walk':'Untitled zine',paper:'a4',inset:7,type:'standard',guides:true,pages:Array.from({length:8},(_,i)=>sample?({...pageSeed(i),title:SAMPLE[i][0],body:SAMPLE[i][1],theme:SAMPLE[i][2],art:SAMPLE[i][3]}):pageSeed(i))};
+}
+function validImage(s){return typeof s==='string' && s.length<=3500000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);}
+function validate(raw){
+  if(!raw || raw.format!=='foldcue' || raw.version!==1 || !Array.isArray(raw.pages) || raw.pages.length!==8) throw Error('Choose a Foldcue version 1 project with eight pages.');
+  if(typeof raw.name!=='string'||raw.name.length>64||!has(PAPER,raw.paper)||!has(TYPE,raw.type)||![5,7,9,11].includes(raw.inset)||typeof raw.guides!=='boolean') throw Error('The project settings are not valid.');
+  let size=0;
+  const pages=raw.pages.map((p,i)=>{
+    if(!p||typeof p.title!=='string'||p.title.length>100||typeof p.body!=='string'||p.body.length>1200||!has(PALETTE,p.theme)||!ART.includes(p.art)||!['contain','cover'].includes(p.imageFit)||typeof p.image!=='string'||(p.image!==''&&!validImage(p.image))) throw Error('Page '+(i+1)+' has invalid text, style or artwork.');
+    size+=p.image.length;
+    return {title:p.title,body:p.body,theme:p.theme,art:p.art,image:p.image,imageFit:p.imageFit};
+  });
+  if(size>LIMIT) throw Error('This project is too large to open.');
+  return {format:'foldcue',version:1,name:raw.name,paper:raw.paper,inset:raw.inset,type:raw.type,guides:raw.guides,pages};
+}
+const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+const graphemes=s=>segmenter?Array.from(segmenter.segment(s),x=>x.segment):Array.from(s);
+function wrap(text,width,measure){
+  if(!text.trim())return [];
+  const lines=[];
+  for(const para of text.trim().split(/\r\n?|\n/)){
+    const tokens=para.trim().split(/\s+/u).filter(Boolean);let line='';
+    if(!tokens.length){lines.push('');continue;}
+    for(const word of tokens){
+      if(measure((line?line+' ':'')+word)<=width){line+=(line?' ':'')+word;continue;}
+      if(line){lines.push(line);line='';}
+      if(measure(word)<=width){line=word;continue;}
+      for(const ch of graphemes(word)){ if(line&&measure(line+ch)>width){lines.push(line);line='';}line+=ch; }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+const FONT_BODY='Arial, Helvetica, sans-serif', FONT_TITLE='Georgia, "Times New Roman", serif';
+function planPage(p,i,g,type,measure){
+  const inset=g.inset, width=g.pw-inset*2, cover=i===0||i===7;
+  const titleSize=cover?8.0:6.3, bSize=TYPE[type];
+  const artHeight=p.art==='none'?0:(cover?29:23);
+  const titleLines=wrap(p.title,width,x=>measure(x,titleSize,'bold',FONT_TITLE));
+  const bodyLines=wrap(p.body,width,x=>measure(x,bSize,'normal',FONT_BODY));
+  const top=inset+6;
+  const titleBase=top+titleSize, afterTitle=titleLines.length?titleBase+(titleLines.length-1)*titleSize*1.04+3:top;
+  const artY=afterTitle+1, bodyY=afterTitle+(artHeight?artHeight+4:1)+bSize;
+  const step=bSize*1.33, bottom=g.ph-inset-6;
+  const overflow=(titleLines.length && afterTitle>bottom) || (artHeight && artY+artHeight>bottom) || (bodyLines.length && bodyY+(bodyLines.length-1)*step+bSize*.19>bottom) ||
+    titleLines.some(x=>measure(x,titleSize,'bold',FONT_TITLE)>width+.01) || bodyLines.some(x=>measure(x,bSize,'normal',FONT_BODY)>width+.01);
+  return {inset,width,cover,titleSize,bSize,titleLines,bodyLines,titleBase,artHeight,artY,bodyY,step,bottom,overflow:!!overflow};
+}
+if(typeof module!=='undefined') module.exports={PAPER,ROWS,PALETTE,ART,TYPE,ROLE,n,escape,geometry,fresh,validate,validImage,wrap,planPage};
+
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+const measure=(s,mm,weight,family)=>{ctx.font=weight+' '+(mm*4)+'px '+family;return ctx.measureText(s).width/4;};
+let project=fresh(), index=0, view='sheet', proof=false, dirty=false, confirmRun=null, imageReq=0, openReq=0;
+const artLabel={none:'None',moon:'Moon & hills',steps:'Pavement',moth:'Moth',leaf:'Leaf',window:'Window',map:'Map',star:'Night sky',bird:'Bird',image:'Your image'};
+const foldSteps=[
+  ['Crease the halves','Fold short edges together, then long edges together. Open the sheet flat between folds.',
+   '<rect x="17" y="5" width="66" height="40" rx="2"/><path d="M50 5v40M17 25h66" stroke-dasharray="3 3"/>'],
+  ['Make eight panels','Fold both short edges to the middle crease. Unfold. You should see four columns and two rows.',
+   '<rect x="17" y="5" width="66" height="40" rx="2"/><path d="M33.5 5v40M50 5v40M66.5 5v40M17 25h66" stroke-dasharray="3 3"/>'],
+  ['Cut the middle slit','Fold short edges together again. Starting at the folded edge, cut along the center crease to the next cross crease. Unfold.',
+   '<rect x="17" y="5" width="66" height="40" rx="2"/><path d="M33.5 5v40M50 5v40M66.5 5v40M17 25h66" stroke-dasharray="3 3"/><path d="M33.5 25h33" stroke="#a34735" stroke-width="3"/>'],
+  ['Open the diamond','Fold long edges together, print side out. Push the two ends toward each other so the slit opens.',
+   '<path d="M10 25h24l16-15 16 15h24M34 25l16 15 16-15M18 20l6 5-6 5m64-10-6 5 6 5"/><path d="M50 10v30" stroke-dasharray="3 3"/>'],
+  ['Wrap the cover','Collapse the diamond to a cross, then wrap the pages around it so page 1 is the front and page 8 the back.',
+   '<path d="M34 5h29l5 5v35H34zM63 5v35H34m34 5h-5M41 14h14m-14 5h10m-10 13h13"/><path d="M30 43V9h4" stroke-dasharray="2 2"/>']
+];
+$('steps').innerHTML=foldSteps.map(([title,body,art],i)=>'<li><svg aria-hidden="true" viewBox="0 0 100 50" fill="none" stroke="#43614d" stroke-width="1.4" stroke-linejoin="round">'+art+'</svg><strong><small>0'+(i+1)+'</small> '+title+'</strong>'+body+'</li>').join('');
+Object.entries(PALETTE).forEach(([v,x])=>$('theme').add(new Option(x.label,v)));
+ART.forEach(v=>$('art').add(new Option(artLabel[v],v)));
+const imageURLs=new Map();
+function screenImage(data){
+  if(!imageURLs.has(data)){
+    const split=data.indexOf(','), encoded=data.slice(split+1);
+    const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+    imageURLs.set(data,URL.createObjectURL(new Blob([bytes],{type:data.slice(5,data.indexOf(';'))})));
+  }
+  return imageURLs.get(data);
+}
+function cleanText(s){return escape(s.toWellFormed().replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g,'\uFFFD'));}
+function artMarkup(p,x,y,w,h,t){
+  if(p.art==='none'||!h)return '';
+  if(p.art==='image')return p.image?'<image href="'+(/^(screen|read)-/.test(t)?screenImage(p.image):p.image)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid '+(p.imageFit==='cover'?'slice':'meet')+'" clip-path="url(#art-'+t+')" /><defs><clipPath id="art-'+t+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/></clipPath></defs>':'';
+  const design={
+    moon:'<circle cx="58" cy="15" r="10"/><path d="M3 40 Q19 17 36 34T68 26Q83 17 97 39M2 45Q23 32 45 43T98 35M8 36L25 20l11 14M35 10h.5M81 8h.5M89 17h.5M22 11h.5"/>',
+    steps:'<path d="M4 44h92M15 36h70M25 28h50M35 20h30M43 12h14M50 8L7 45m43-37 43 37M50 8 34 45m16-37 16 37"/><circle cx="50" cy="6" r="2"/>',
+    moth:'<path d="M49 27C37 4 13 3 11 13c-1 7 9 21 24 19-11 4-6 14 1 10 7-4 10-10 13-15Zm2 0C63 4 87 3 89 13c1 7-9 21-24 19 11 4 6 14-1 10-7-4-10-10-13-15Zm-1-5v17m0-17c-2-5-5-8-8-10m8 10c2-5 5-8 8-10M28 19l15 7m29-7-15 7"/>',
+    leaf:'<path d="M26 44C40 30 48 28 73 8c-4 32-16 42-36 26-12-13 3-21 36-26M38 34l7-18m2 12 12 1m-3-9 2-9m-1 10 11-1"/>',
+    window:'<path d="M32 4h36v39H32zM50 4v39M32 22h36M24 43h52M36 18l8-9M54 37l9-10M13 40h5m63 0h6"/>',
+    map:'<path d="m19 10 20-5 22 10 20-7v32l-20 7-22-10-20 5zM39 5v32M61 15v32"/><path d="M25 27c17-8 22 12 33 4l14-11" stroke-dasharray="2 2"/><circle cx="72" cy="20" r="4"/>',
+    star:'<path d="M50 5v36M32 23h36M38 11l24 24m0-24-24 24M16 15v10m-5-5h10m64 9v12m-6-6h12M76 7h.5M25 36h.5m66-20h.5"/>',
+    bird:'<path d="M18 31q14-21 30-5 11-12 25-10-5 13-20 17l12 8-15-2-15 4 10-8Q29 34 18 31Zm55-15 9 3-12 3M52 30h.5"/><path d="M6 43h26m42 0h20"/>'
+  };
+  const accent=PALETTE[p.theme].accent, k=Math.min(w/100,h/50);
+  return '<g transform="translate('+n(x+(w-100*k)/2)+' '+n(y+(h-50*k)/2)+') scale('+n(k)+')" fill="none" stroke="'+accent+'" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+design[p.art]+'</g>';
+}
+function labelLines(lines,x,y,step,size,family,weight,fill){
+  return lines.map((s,i)=>'<text x="'+n(x)+'" y="'+n(y+i*step)+'" fill="'+fill+'" font-size="'+size+'" font-family="'+escape(family)+'" font-weight="'+weight+'" xml:space="preserve">'+cleanText(s)+'</text>').join('');
+}
+function pageMarkup(p,i,g,plan,key,showProof=false){
+  const {inset,width,titleSize,bSize,titleLines,bodyLines,titleBase,artHeight,artY,bodyY,step}=plan;
+  const paint=PALETTE[p.theme], cw=g.pw,ch=g.ph;
+  const number=String(i+1).padStart(2,'0');
+  if(showProof)return '<rect width="'+cw+'" height="'+ch+'" fill="'+paint.bg+'"/><text x="'+cw/2+'" y="'+(ch*.47)+'" text-anchor="middle" fill="'+paint.fg+'" font-size="22" font-family="Georgia, serif">'+number+'</text><path d="M'+(cw/2-6)+' '+(ch*.57)+'l6 -6 6 6m-6-6v13" fill="none" stroke="'+paint.fg+'" stroke-width="1"/><text x="'+cw/2+'" y="'+(ch*.77)+'" text-anchor="middle" font-size="3.3" font-family="Arial" fill="'+paint.fg+'">'+ROLE(i).toUpperCase()+'</text>';
+  const clip=key+'-'+number;
+  const activeArt=p.art==='image'&&!p.image?{...p,art:'none'}:p;
+  const topRule='<path d="M'+inset+' '+n(inset+4)+'H'+n(cw-inset)+'" stroke="'+paint.accent+'" stroke-width=".32"/>';
+  return '<rect width="'+cw+'" height="'+ch+'" fill="'+paint.bg+'"/>'+topRule+
+  labelLines([i===0?'FRONT COVER':i===7?'BACK COVER':'PAGE / '+number],inset,inset+2.5,0,2.05,FONT_BODY,'bold',paint.fg)+
+  '<defs><clipPath id="text-'+clip+'"><rect x="'+inset+'" y="'+n(inset+5.6)+'" width="'+n(width)+'" height="'+n(ch-inset-5.6-(inset+5))+'"/></clipPath></defs>'+
+  '<g clip-path="url(#text-'+clip+')">'+labelLines(titleLines,inset,titleBase,titleSize*1.04,titleSize,FONT_TITLE,'bold',paint.fg)+
+  artMarkup(activeArt,inset,artY,width,artHeight,clip)+labelLines(bodyLines,inset,bodyY,step,bSize,FONT_BODY,'normal',paint.fg)+'</g>'+
+  '<path d="M'+inset+' '+n(ch-inset-4.5)+'H'+n(cw-inset)+'" stroke="'+paint.accent+'" stroke-width=".32"/>'+
+  labelLines([number+' / 08'],inset,ch-inset-1,0,1.9,FONT_BODY,'bold',paint.fg);
+}
+function svgStart(w,h,title,phys=false){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"'+(phys?' width="'+w+'mm" height="'+h+'mm"':'')+' role="img"><title>'+cleanText(title)+'</title>';
+}
+function sheetSVG(project,g,plans,mode){
+  const isProof=mode==='proof', isScreen=mode==='screen'||isProof, w=g.w,h=g.h,s=g.slit;
+  let out=svgStart(w,h,project.name+' — '+(isProof?'fold proof':'print sheet'),!isScreen);
+  const grid=[1,2,3].map(i=>'M'+n(g.pw*i)+' 0V'+h).join(' ')+' M0 '+s.y+'H'+n(s.x1)+' M'+n(s.x2)+' '+s.y+'H'+w;
+  for(const {page,x,y,w:pw,h:ph,turn} of g.panels){
+    const pos='translate('+n(x)+' '+n(y)+')'+(turn?' rotate(180 '+n(pw/2)+' '+n(ph/2)+')':'');
+    out+='<g data-paper-page="'+page+'" data-turn="'+turn+'" transform="'+pos+'">'+pageMarkup(project.pages[page-1],page-1,g,plans[page-1],mode,isProof)+'</g>';
+    if(isScreen&&!isProof&&page===index+1)out+='<rect x="'+n(x+.6)+'" y="'+n(y+.6)+'" width="'+n(pw-1.2)+'" height="'+n(ph-1.2)+'" rx=".5" fill="none" stroke="#111e15" stroke-width="1.35"/><rect x="'+n(x+.6)+'" y="'+n(y+.6)+'" width="'+n(pw-1.2)+'" height="'+n(ph-1.2)+'" rx=".5" fill="none" stroke="#dcefa7" stroke-width=".64"/>';
+  }
+  if(project.guides||isProof){
+    out+='<g fill="none" pointer-events="none"><path data-fold-lines="true" d="'+grid+'" stroke="#faf9ef" stroke-width=".78" stroke-dasharray="2.1 1.7"/><path d="'+grid+'" stroke="#354336" stroke-width=".26" stroke-dasharray="2.1 1.7"/><path d="M'+n(s.x1)+' '+s.y+'H'+n(s.x2)+'" stroke="#fffaf0" stroke-width="1.26"/><path data-cut="true" d="M'+n(s.x1)+' '+s.y+'H'+n(s.x2)+'" stroke="#a33222" stroke-width="'+(isProof?'1.06':'.54')+'"/><path d="M'+n(s.x1)+' '+(s.y-1.5)+'v3m'+n(s.x2-s.x1)+' -3v3" stroke="#a33222" stroke-width=".56"/></g>';
+  }
+  return out+'</svg>';
+}
+function getPlans(g){
+  return project.pages.map((p,i)=>planPage(p.art==='image'&&!p.image?{...p,art:'none'}:p,i,g,project.type,measure));
+}
+function render(sync=false,printing=false){
+  const visibleImages=new Set(project.pages.map(p=>p.image));
+  for(const [data,url] of imageURLs)if(!visibleImages.has(data)){URL.revokeObjectURL(url);imageURLs.delete(data);}
+  const p=project.pages[index], g=geometry(project.paper,project.inset), plans=getPlans(g);
+  const overflow=plans.flatMap((x,i)=>x.overflow?[i+1]:[]);
+  if(sync){
+    $('name').value=project.name;
+    ['title','body','theme','art'].forEach(k=>$(k).value=p[k]);
+    $('image-fit').value=p.imageFit;
+    ['paper','inset','type'].forEach(k=>$(k).value=project[k]);
+    $('guides').checked=project.guides;
+  }
+  $('image-controls').hidden=p.art!=='image';
+  const showingView=view==='read', showingProof=proof&&!showingView;
+  $('page-label').textContent='Page '+String(index+1).padStart(2,'0')+' / '+ROLE(index);
+  $('earlier').disabled=index===0;$('later').disabled=index===7;
+  $('prev').disabled=index===0;$('next').disabled=index===7;
+  $('sheet-mode').setAttribute('aria-pressed',String(!showingView));
+  $('read-mode').setAttribute('aria-pressed',String(showingView));
+  $('reader-controls').hidden=!showingView;
+  $('reading-page').textContent=(index+1)+' / 8';
+  $('proof').textContent=showingProof?'Return to artwork':'Show fold proof';
+  $('preview').classList.toggle('read',showingView);
+  $('preview').innerHTML=showingView?svgStart(g.pw,g.ph,'Page '+(index+1)+': '+p.title)+pageMarkup(p,index,g,plans[index],'read')+'</svg>':sheetSVG(project,g,plans,showingProof?'proof':'screen');
+  if(showingProof)$('paper-caption').textContent='5 4 3 2 rotated · 6 7 8 1 upright · red line = cut';
+  else if(showingView)$('paper-caption').textContent='Reading order · '+ROLE(index);
+  else $('paper-caption').textContent=g.label+' · '+g.w+' × '+g.h+' mm · each page '+n(g.pw)+' × '+n(g.ph)+' mm';
+  const fit=$('fit');fit.classList.toggle('bad',plans[index].overflow);
+  fit.textContent=plans[index].overflow?'Content is outside the safe area. Shorten text, reduce type size or remove art.':p.art==='image'&&!p.image?'Choose a local image, or select different artwork.':'Fits inside the '+g.inset+' mm safe area.';
+  const missing=project.pages.flatMap((p,i)=>p.art==='image'&&!p.image?[i+1]:[]);
+  const block=overflow.length>0||missing.length>0;
+  $('warning').hidden=!block;
+  $('warning').textContent=[overflow.length?'Overflow on page'+(overflow.length>1?'s ':' ')+overflow.join(', ')+'. Fix before exporting.':'',missing.length?'Image missing on page'+(missing.length>1?'s ':' ')+missing.join(', ')+'. Choose art or switch to None.':''].filter(Boolean).join(' ');
+  $('print').disabled=$('svg').disabled=block;
+  if(printing)$('print-sheet').innerHTML=block?'<p style="margin:12mm">Foldcue: fix the flagged pages before printing.</p>':sheetSVG(project,g,plans,'print');
+  // Floor by 0.01 mm only in the print box to prevent a stray blank overflow page.
+  $('paper-css').textContent='@page{size:'+g.w+'mm '+g.h+'mm;margin:0}@media print{#print-sheet{width:'+g.w+'mm;height:'+n(g.h-.01)+'mm}#print-sheet svg{width:'+g.w+'mm;height:'+g.h+'mm}}';
+  [...$('pages').children].forEach((el,i)=>{el.setAttribute('aria-current',String(i===index));el.style.setProperty('--mark',PALETTE[project.pages[i].theme].accent);el.setAttribute('aria-label','Page '+(i+1)+', '+ROLE(i)+(project.pages[i].title?': '+project.pages[i].title:'')+(overflow.includes(i+1)?', content overflows':''));});
+}
+const status=(text='',error=false)=>{const el=$('notice');el.textContent=text;el.hidden=!text;el.classList.toggle('error',error);};
+function install(next){project=next;index=0;view='sheet';proof=false;dirty=false;imageReq++;openReq++;render(true);}
+function replace(fn,title){
+  if(!dirty){fn();return;}
+  confirmRun=fn;$('confirm-title').textContent=title;$('confirm').returnValue='cancel';$('confirm').showModal();
+}
+$('confirm').querySelector('form').addEventListener('submit',e=>{
+  e.preventDefault();const fn=confirmRun;confirmRun=null;$('confirm').close();
+  if(e.submitter?.value==='replace')fn?.();
+});
+$('confirm').addEventListener('cancel',()=>{confirmRun=null;});
+for(let i=0;i<8;i++){const b=document.createElement('button');b.type='button';b.textContent=i+1;b.addEventListener('click',()=>{index=i;render(true);});$('pages').append(b);}
+$('new').onclick=()=>replace(()=>{install(fresh(false));status('New blank zine. Edit your pages, then save the project to keep it.');},'Start a blank zine?');
+$('demo').onclick=()=>replace(()=>{install(fresh());status('Night Walk demo is ready.');},'Restore the demo?');
+$('earlier').onclick=()=>swap(-1);$('later').onclick=()=>swap(1);
+function swap(d){
+  const j=index+d;if(j<0||j>=8)return;
+  [project.pages[j],project.pages[index]]=[project.pages[index],project.pages[j]];
+  index=j;dirty=true;status('Page content moved to page '+(j+1)+'.');render(true);
+  const anchor=$(d<0?'earlier':'later');if(anchor.disabled)$('pages').children[index].focus();
+}
+$('prev').onclick=()=>{if(index>0){index--;render(true);if(index===0)$('next').focus();}};
+$('next').onclick=()=>{if(index<7){index++;render(true);if(index===7)$('prev').focus();}};
+$('read-mode').onclick=()=>{view='read';proof=false;render();};
+$('sheet-mode').onclick=()=>{view='sheet';proof=false;render();};
+$('proof').onclick=()=>{proof=view==='read'?true:!proof;view='sheet';render();};
+$('preview').addEventListener('click',e=>{const panel=e.target.closest('[data-paper-page]');if(panel){index=Number(panel.dataset.paperPage)-1;render(true);}});
+$('name').addEventListener('input',e=>{project.name=e.target.value;dirty=true;render();});
+for(const k of ['title','body','theme','art'])$(k).addEventListener(k==='title'||k==='body'?'input':'change',e=>{project.pages[index][k]=e.target.value;dirty=true;render();});
+$('image-fit').addEventListener('change',e=>{project.pages[index].imageFit=e.target.value;dirty=true;render();});
+for(const k of ['paper','inset','type','guides'])$(k).addEventListener('change',e=>{
+  project[k]=k==='inset'?+e.target.value:k==='guides'?e.target.checked:e.target.value;dirty=true;render();
+});
+function safeName(name){return name.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,64).toLowerCase()||'foldcue-zine';}
+function download(name,content,mime){
+  const url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+$('save').onclick=()=>{download(safeName(project.name)+'.foldcue',JSON.stringify(project,null,2),'application/json');dirty=false;status('Project download started. Open the .foldcue file here to keep editing.');};
+$('svg').onclick=()=>{if($('svg').disabled)return;const g=geometry(project.paper,project.inset);download(safeName(project.name)+'.svg',sheetSVG(project,g,getPlans(g),'export'),'image/svg+xml');status('Single-sheet SVG download started.');};
+$('print').onclick=()=>{if(!$('print').disabled)window.print();};
+addEventListener('beforeprint',()=>render(false,true));
+addEventListener('afterprint',()=>{$('print-sheet').textContent='';});
+$('open').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;const req=++openReq;
+  try{
+    if(file.size>LIMIT+30000)throw Error('This project exceeds the 24 MB artwork limit.');
+    const imported=validate(JSON.parse(await file.text()));
+    for(const p of imported.pages){if(p.image){const im=new Image();im.src=p.image;await im.decode();if(!im.naturalWidth||im.naturalWidth>2000||im.naturalHeight>2000)throw Error('A project image is outside the supported size.');}}
+    if(req!==openReq)return;
+    replace(()=>{install(imported);status('Opened '+(project.name||'untitled zine')+'.');},'Open a different project?');
+  }catch(err){if(req===openReq)status('Project not opened. '+(err instanceof SyntaxError?'This is not a readable Foldcue project.':(err.message||'Check the file and try again.')),true);}
+};
+$('image').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;const target=project.pages[index],req=++imageReq;
+  let bitmap;
+  try{
+    if(file.size>12*1024*1024 || !['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Use PNG, JPEG or WebP no larger than 12 MiB.');
+    const sig=new Uint8Array(await file.slice(0,12).arrayBuffer());
+    const string=(start,end)=>String.fromCharCode(...sig.slice(start,end));
+    if(!((file.type==='image/png'&&sig[0]===137&&string(1,4)==='PNG')||(file.type==='image/jpeg'&&sig[0]===255&&sig[1]===216)||(file.type==='image/webp'&&string(0,4)==='RIFF'&&string(8,12)==='WEBP')))throw Error('The file does not match its advertised format.');
+    bitmap=await createImageBitmap(file);
+    if(bitmap.width*bitmap.height>50000000)throw Error('Resize the image to under 50 megapixels first.');
+    const imageCanvas=document.createElement('canvas'), scale=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
+    imageCanvas.width=Math.max(1,Math.round(bitmap.width*scale));imageCanvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    imageCanvas.getContext('2d').drawImage(bitmap,0,0,imageCanvas.width,imageCanvas.height);
+    const data=imageCanvas.toDataURL('image/webp',.9);
+    if(!validImage(data))throw Error('The image could not be encoded for the project.');
+    if(req!==imageReq||!project.pages.includes(target)||target.art!=='image')return;
+    target.image=data;dirty=true;render();status('Image added to page '+(project.pages.indexOf(target)+1)+'.');
+  }catch(err){if(req===imageReq)status('Image not added. '+(err.message||'Check the file and try again.'),true);}
+  finally{bitmap?.close();}
+};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+render(true);
+</script></body></html>
